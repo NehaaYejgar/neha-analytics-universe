@@ -12,9 +12,9 @@ export const profile = {
   contact: {
     // Add real values here. Empty values stay hidden in the public interface.
     email: "nehaayejgar@gmail.com",
-    phone: "(656) 200-4855",
+    phone: { public: false },
     linkedin: "https://www.linkedin.com/in/neha-yejgar",
-    github: "",
+    github: "https://github.com/NehaaYejgar",
     resumeUrl: "/resume/neha-yejgar-resume.pdf",
     resumeAvailable: false,
   },
