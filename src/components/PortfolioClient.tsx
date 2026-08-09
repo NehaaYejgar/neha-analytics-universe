@@ -1,15 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowRight,
   BookOpen,
-  BriefcaseBusiness,
   ChevronRight,
   CircleDot,
-  Coffee,
-  Compass,
   Database,
   Github,
   GraduationCap,
@@ -19,9 +16,7 @@ import {
   MapPin,
   Monitor,
   Network,
-  NotebookPen,
   PackageCheck,
-  Rocket,
   Route,
   ScanFace,
   Send,
@@ -35,6 +30,7 @@ import {
 } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Drawer } from "./Drawer";
+import { AnalystWorkspace, CityGateway } from "./HeroExperience";
 import { Navigation, type SiteMode } from "./Navigation";
 import { certifications } from "@/data/certifications";
 import { education } from "@/data/education";
@@ -60,7 +56,7 @@ const impactLabels: Record<ImpactType, string> = {
   demonstrated: "Demonstrated potential",
 };
 
-const sectionIds = ["home", "about", "experience", "projects", "skills", "leadership", "education", "contact"];
+const sectionIds = ["home", "experience-preview", "about", "experience", "projects", "skills", "leadership", "education", "contact"];
 
 const evidenceSkills = [
   "SQL",
@@ -111,72 +107,6 @@ function scrollToDistrict(target: string) {
   document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function HeroWorkspace({ onOpenValue }: { onOpenValue: () => void }) {
-  return (
-    <div className="workspace-scene" aria-label="Interactive analyst workspace. Use the labeled objects to explore Neha's portfolio.">
-      <div className="room-wall" aria-hidden="true" />
-      <div className="workspace-window" aria-hidden="true">
-        <div className="window-sky" />
-        <div className="distant-city">
-          {Array.from({ length: 14 }).map((_, index) => <span key={index} style={{ height: `${26 + ((index * 19) % 74)}px` }} />)}
-        </div>
-      </div>
-      <button type="button" className="scene-hotspot window-hotspot" onClick={() => scrollToDistrict("experience")} aria-label="Window — enter Experience City">
-        <span>Experience City</span>
-      </button>
-
-      <div className="workspace-shelf" aria-hidden="true">
-        <i /><i /><i /><i /><span />
-      </div>
-      <button type="button" className="scene-hotspot shelf-hotspot" onClick={() => scrollToDistrict("education")} aria-label="Bookshelf — open Education and Certifications">
-        <BookOpen aria-hidden="true" /><span>Education</span>
-      </button>
-
-      <div className="community-board" aria-hidden="true"><i /><i /><i /></div>
-      <button type="button" className="scene-hotspot board-hotspot" onClick={() => scrollToDistrict("leadership")} aria-label="Community board — open Leadership">
-        <HeartHandshake aria-hidden="true" /><span>Leadership</span>
-      </button>
-
-      <div className="desk-surface" aria-hidden="true"><span /></div>
-
-      <button type="button" className="workspace-object main-monitor" onClick={() => scrollToDistrict("experience")} aria-label="Main monitor — open Experience">
-        <span className="screen-shell">
-          <span className="screen-header"><i /><i /><i /></span>
-          <span className="screen-kpis"><i /><i /><i /></span>
-          <span className="screen-chart"><i /><i /><i /><i /><i /></span>
-        </span>
-        <span className="object-label">Experience</span>
-      </button>
-
-      <button type="button" className="workspace-object dashboard-monitor" onClick={() => scrollToDistrict("skills")} aria-label="Dashboard monitor — open Data Analytics and BI skills">
-        <span className="screen-shell">
-          <span className="dashboard-ring" />
-          <span className="dashboard-bars"><i /><i /><i /><i /></span>
-        </span>
-        <span className="object-label">Data &amp; BI</span>
-      </button>
-
-      <button type="button" className="workspace-object laptop-object" onClick={() => scrollToDistrict("projects")} aria-label="Laptop — open Projects">
-        <span className="laptop-screen"><i /><i /><i /><i /></span>
-        <span className="laptop-base" />
-        <span className="object-label">Projects</span>
-      </button>
-
-      <button type="button" className="workspace-object notebook-object" onClick={() => scrollToDistrict("approach")} aria-label="Notebook — open How I Work">
-        <NotebookPen aria-hidden="true" /><span className="paper-lines" /><span className="object-label">How I work</span>
-      </button>
-
-      <button type="button" className="workspace-object mug-object" onClick={onOpenValue} aria-label="Coffee mug — open professional value">
-        <Coffee aria-hidden="true" /><span className="object-label">What I bring</span>
-      </button>
-
-      <div className="desk-plant" aria-label="Plant decoration"><i /><i /><i /><span /></div>
-      <div className="desk-lamp" aria-hidden="true"><i /><span /></div>
-      <div className="workspace-floor" aria-hidden="true" />
-    </div>
-  );
-}
-
 function ProjectInterface({ project }: { project: Project }) {
   switch (project.id) {
     case "austin-fc":
@@ -203,11 +133,10 @@ function ContactIcon({ type }: { type: "email" | "linkedin" | "github" | "locati
   return <Icon aria-hidden="true" />;
 }
 
-export default function PortfolioClient() {
+export default function PortfolioClient({ hasHeroImage }: { hasHeroImage: boolean }) {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
-  const shipTop = useTransform(progress, [0, 1], ["14vh", "88vh"]);
   const [mode, setMode] = useState<SiteMode>("recruiter");
   const [activeSection, setActiveSection] = useState("home");
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -229,7 +158,7 @@ export default function PortfolioClient() {
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
+        if (visible) setActiveSection(visible.target.id === "experience-preview" ? "experience" : visible.target.id);
       },
       { rootMargin: "-24% 0px -62% 0px", threshold: [0.05, 0.25, 0.5] },
     );
@@ -301,42 +230,55 @@ export default function PortfolioClient() {
   return (
     <main data-mode={mode}>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <motion.div className="scroll-spacecraft" style={reduceMotion ? undefined : { top: shipTop }} aria-hidden="true"><Rocket /></motion.div>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <Navigation activeSection={activeSection} mode={mode} onModeChange={handleModeChange} />
 
       <div id="main-content">
-        <section id="home" className="hero section-shell" aria-labelledby="hero-title">
+        <section id="home" className="hero flagship-hero section-shell" aria-labelledby="hero-title">
           <div className="hero-grid">
-            <motion.div className="hero-copy" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-              <div className="availability"><span /> San Antonio · Open to analytics opportunities</div>
-              <p className="role-label">{profile.role}</p>
-              <h1 id="hero-title">{profile.headline}</h1>
-              <p className="hero-summary">{profile.summary}</p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#experience">Explore the evidence <ArrowDownRight aria-hidden="true" /></a>
-                <a className="button" href="#projects">Enter the project lab</a>
-              </div>
-              <div className="hero-proof" aria-label="Core capabilities">
-                {profile.skillsLine.split(" · ").map((skill) => <span key={skill}>{skill}</span>)}
-              </div>
-              <div className="mode-entry" aria-label="Choose an exploration mode">
-                <button type="button" className={mode === "recruiter" ? "selected" : ""} onClick={() => handleModeChange("recruiter")}>
-                  <BriefcaseBusiness aria-hidden="true" /><span><strong>Recruiter view</strong><small>The strongest evidence first</small></span>
-                </button>
-                <button type="button" className={mode === "journey" ? "selected" : ""} onClick={() => handleModeChange("journey")}>
-                  <Compass aria-hidden="true" /><span><strong>Interactive journey</strong><small>Explore the full connected world</small></span>
-                </button>
-              </div>
-            </motion.div>
+            <div className="hero-copy">
+              <motion.p className="hero-eyebrow" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.42 }}>
+                Business · Data · BI
+              </motion.p>
+              <h1 id="hero-title">
+                <motion.span className="hero-name" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26, duration: 0.5 }}>Neha A. Yejgar</motion.span>
+                <motion.span className="hero-headline" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42, duration: 0.58 }}>Turning business data into decisions that matter.</motion.span>
+              </h1>
+              <motion.p className="hero-summary" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.63, duration: 0.48 }}>
+                I work at the intersection of business and technology — using data, analytics, automation, and structured problem-solving to improve reporting, uncover insights, and help teams make more confident decisions.
+              </motion.p>
+              <motion.p className="hero-skill-line" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.76, duration: 0.42 }}>
+                SQL · Python · Power BI · Business Analysis · Project Management
+              </motion.p>
+              <motion.div className="hero-location" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.82, duration: 0.4 }}>
+                <MapPin aria-hidden="true" /> San Antonio, Texas
+              </motion.div>
+              <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.91, duration: 0.45 }}>
+                <a className="button button-primary" href="#experience-preview">Explore My Work <ArrowDownRight aria-hidden="true" /></a>
+                {profile.contact.resumeAvailable ? <a className="button" href={profile.contact.resumeUrl}>View Resume</a> : <a className="button" href={resumeRequestUrl}>Request Resume</a>}
+                <a className="hero-connect" href="#contact">Connect <ArrowRight aria-hidden="true" /></a>
+              </motion.div>
+              <motion.div className="hero-impact-line" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.04, duration: 0.45 }} aria-label="Selected impact metrics">
+                {[impactMetrics[0], impactMetrics[2], impactMetrics[3]].map((metric) => (
+                  <button type="button" key={metric.label} onClick={() => setDetail({ kind: "metric", id: metric.label })}>
+                    <strong>{metric.value}</strong><span>{metric.label}</span>
+                  </button>
+                ))}
+              </motion.div>
+            </div>
 
-            <motion.div className="hero-visual" initial={false} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.12, duration: 0.65 }}>
-              <div className="scene-label"><span>NEHA’S ANALYST WORKSPACE</span><span>SELECT AN OBJECT</span></div>
-              <HeroWorkspace onOpenValue={() => setDetail({ kind: "value", id: "Business mindset" })} />
-              <p className="scene-note">The workspace is the navigation: laptop for projects, monitors for experience and BI, notebook for process.</p>
-            </motion.div>
+            <div className="hero-visual">
+              <AnalystWorkspace
+                hasHeroImage={hasHeroImage}
+                onNavigate={scrollToDistrict}
+                onCoffee={() => setDetail({ kind: "value", id: "Business mindset" })}
+              />
+            </div>
           </div>
+          <a className="hero-scroll-cue" href="#experience-preview"><span>Scroll to explore</span><i aria-hidden="true" /></a>
         </section>
+
+        <CityGateway />
 
         <section className="impact-section section-shell" aria-labelledby="impact-title">
           <div className="impact-intro">
