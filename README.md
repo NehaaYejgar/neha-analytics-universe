@@ -1,27 +1,27 @@
-# Neha A. Yejgar — Analytics Universe Portfolio
+# Neha Yejgar — Project Atlas Portfolio
 
-A production-ready, data-driven portfolio for **Neha A. Yejgar**, designed as one connected universe: a modern analyst workspace opens into a futuristic professional city, an innovation lab, an education district, a community district, and a final return to mission control at night.
+Project Atlas is a story-led analytics portfolio built with Next.js, React, and TypeScript. It keeps the warm ivory, forest, and brass editorial language established in Build 1 and extends it through impact, selected work, process, professional journey, capabilities, community, education, tailored résumé paths, and contact.
 
-The site supports two modes that share the same content and components:
+The site is intentionally not a dashboard gallery or a résumé replica. Its narrative moves through a clear sequence:
 
-- **Recruiter View** — a faster, quieter scan of professional summary, evidence, experience, projects, skills, education, and contact.
-- **Interactive Journey** — the full workspace, city, career flight path, skill network, project lab, and community experience.
-
-The selected mode is saved in the visitor’s browser. The interface respects reduced-motion preferences, supports keyboard navigation, and keeps all visual interactions available through normal navigation and text controls.
+1. Who is Neha?
+2. What impact has she created?
+3. What problems has she explored?
+4. How does she think?
+5. Where did she build the experience?
+6. What capabilities support the work?
+7. Who is she beyond work?
+8. How can someone start a conversation?
 
 ## Technology
 
 - Next.js App Router
 - React and TypeScript
-- Tailwind CSS with a custom design layer
-- Framer Motion
-- Lucide React icons
-- Recharts
-- Vercel-ready static/server rendering
+- CSS design system with responsive editorial layouts
+- Static project routes with metadata
+- Vercel-ready build output
 
-No Three.js scene is used. The environment is built with lightweight CSS shapes and transforms to keep the initial experience fast.
-
-## Local setup
+## Local development
 
 Requirements: Node.js 20.9 or newer.
 
@@ -32,194 +32,75 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Create a production build with:
+Quality checks:
 
 ```bash
+npm run lint
 npm run build
-npm start
 ```
 
-## Content editing
+## Content architecture
 
-Most public content lives in structured TypeScript files under `src/data/`:
+The curated public story is in `src/content/atlas.ts`. It contains:
 
-| File | What to edit |
-|---|---|
-| `profile.ts` | Name, headline, summary, contact details, resume availability, top metrics, working approach, recruiter value panel |
-| `experience.ts` | Organizations, roles, dates, responsibilities, tools, initiatives, measured and operational impact |
-| `projects.ts` | Case studies, business and technical views, metrics, limitations, tools, and future links |
-| `skills.ts` | Skill domains, individual capabilities, and featured skill filters |
-| `education.ts` | Degrees, dates, coursework, and learning outcomes |
-| `leadership.ts` | Leadership and community activities, contributions, and cross-links |
-| `certifications.ts` | Courses, issuer details, status, dates, and credential URLs |
-| `journey.ts` | Career flight-path stops and the connection between them |
-| `types.ts` | Shared content types and the three impact labels |
+- impact evidence;
+- the featured-work inventory;
+- optional case-study fields;
+- the six-step working approach;
+- corrected experience labels and Accenture role progression;
+- capability panels;
+- leadership, community, and personal themes;
+- education and verified continuous learning.
 
-The impact labels are intentional:
+Legacy structured source material remains under `src/data/` for reference. Public portfolio routes use the curated Atlas content model so missing evidence can be omitted rather than guessed.
 
-- `measured` — a source-backed number from professional work.
-- `operational` — a supported contribution without an exact measurement.
-- `demonstrated` — potential illustrated by a portfolio or academic project, not a production outcome.
+## Project routes
 
-Keep those distinctions intact when editing content.
+Each selected-work item has a static detail route:
 
-### Add contact details
+- `/work/austin-fc`
+- `/work/tax-analytics`
+- `/work/cte-explainer`
+- `/work/amazon-promotion`
+- `/work/login-risk`
 
-Edit `src/data/profile.ts`:
+The model supports optional live, GitHub, and LinkedIn URLs. A link is rendered only when a verified URL is present. Recreated analytical visuals are labeled `RECREATED PROJECT VIEW` and do not represent production screenshots.
 
-```ts
-contact: {
-  email: "your-real-email@example.com",
-  phone: "", // Leave empty to hide it.
-  linkedin: "https://www.linkedin.com/in/your-profile",
-  github: "https://github.com/your-profile",
-  resumeUrl: "/resume/neha-yejgar-resume.pdf",
-  resumeAvailable: true,
-}
-```
+## Accuracy rules
 
-Empty contact values are not rendered. A phone number remains hidden unless you explicitly add it.
+- Professional experience, internships, volunteer experience, student leadership, community service, portfolio projects, independent projects, and interactive projects are labeled distinctly.
+- Project management is presented as a capability, never as a job title.
+- Accenture is one employer with an internal progression from Application Development Associate to Data Analyst. Quality assurance and automation are part of that foundation, not a fabricated role.
+- Austin FC is explicitly identified as independent portfolio work with no affiliation.
+- Demonstrated project value is not presented as a production outcome.
+- Missing fields stay hidden or are marked for verification.
 
-## Add or remove projects
+## Résumé strategy
 
-Each project in `src/data/projects.ts` follows the `Project` type in `src/data/types.ts`.
+Neha uses tailored résumés. The public site therefore offers two intentional request paths:
 
-1. Duplicate an existing project object.
-2. Give it a unique `id`.
-3. Add business framing, technical details, impact type, limitations, and tools.
-4. Add verified `demoUrl` or `repositoryUrl` values only when they exist.
-5. Delete a project object to remove it from the site.
+- Data / BI Résumé
+- Business Analysis / Project Delivery Résumé
 
-The skill map automatically finds projects from their `tools` tags. Use consistent names such as `Power BI`, `Python`, or `SQL` to keep the mapping useful.
+Both currently open a pre-addressed email. No public résumé PDF is linked.
 
-## Adding images
+## Verified contact links
 
-Place optimized public images in these folders:
+- Email: `nehaayejgar@gmail.com`
+- LinkedIn: `https://www.linkedin.com/in/neha-yejgar`
+- GitHub: `https://github.com/NehaaYejgar`
 
-```text
-public/images/profile/
-public/images/projects/
-public/images/experience/
-public/images/leadership/
-public/images/education/
-public/certificates/
-```
+## Launch content status
 
-Recommended formats:
+No required public content is currently outstanding. Project source URLs, screenshots, and repository links are intentionally omitted because verified public artifacts are not available. The hospital supporting the health-awareness work remains unnamed by choice. Tailored résumés continue to use the request-by-email strategy.
 
-- WebP or AVIF for screenshots and photographs.
-- 1600 × 1000 px for wide dashboard images.
-- 1200 × 1200 px for profile or square card imagery.
-- Keep most files below 300 KB when practical.
-- Write concise, descriptive alt text when wiring images into components.
+## Responsive and accessibility behavior
 
-The current build intentionally uses polished CSS placeholders instead of fabricated screenshots or a generated face. Update `PortfolioClient.tsx` with Next.js `Image` components after real files are added.
+- Desktop navigation becomes a keyboard-accessible mobile menu below 1100px.
+- Capability tabs support Arrow Up, Arrow Down, Home, and End on desktop; native accordions are used on mobile.
+- Project layouts stack on smaller screens without horizontal overflow.
+- Visible focus styles, semantic landmarks, a skip link, reduced-motion handling, descriptive image alt text, and forced-colors fallbacks are included.
 
-## Resume setup
+## Deployment
 
-1. Add the real PDF as `public/resume/neha-yejgar-resume.pdf`.
-2. In `src/data/profile.ts`, set `resumeAvailable: true`.
-3. If you use another filename, update `resumeUrl` at the same time.
-4. Run the site and confirm that the navigation resume button downloads the correct file.
-
-Until those steps are complete, the resume control stays hidden and does not link to a missing file. This portfolio currently keeps it disabled because Neha uses tailored resumes for different roles.
-
-## Contact form setup
-
-Without configuration, the form copies a formatted message to the visitor’s clipboard. To send messages through a form service, create `.env.local` and set:
-
-```bash
-NEXT_PUBLIC_CONTACT_FORM_ENDPOINT=https://your-form-service-endpoint
-```
-
-Do not commit secret keys. The included `.env.example` documents the optional public endpoint.
-
-## GitHub deployment
-
-1. Create a new empty GitHub repository.
-2. From this project folder, initialize Git.
-3. Add and commit the files.
-4. Add your new remote repository.
-5. Push the `main` branch.
-
-```bash
-git init
-git add .
-git commit -m "Initial portfolio build"
-git branch -M main
-git remote add origin [GITHUB_REPOSITORY_URL]
-git push -u origin main
-```
-
-Replace `[GITHUB_REPOSITORY_URL]` with the repository URL created in GitHub.
-
-## Vercel deployment
-
-1. Sign in to Vercel.
-2. Select **Add New → Project**.
-3. Import the GitHub repository.
-4. Confirm that Vercel detects **Next.js**.
-5. Add `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` only if you configured a form service.
-6. Optionally add `NEXT_PUBLIC_SITE_URL` with the final custom domain.
-7. Select **Deploy**.
-8. Add a custom domain later from the project’s domain settings if desired.
-
-No custom `vercel.json` is necessary.
-
-## Updating the live site
-
-Edit the data or components, commit, and push:
-
-```bash
-git add .
-git commit -m "Update portfolio content"
-git push
-```
-
-Each push to the production branch automatically starts a new Vercel deployment. Use a feature branch or pull request when you want a preview URL before publishing to production.
-
-## Pre-launch checklist
-
-- Add and verify email, LinkedIn, and GitHub URLs.
-- Keep the resume control disabled while using tailored resumes, or add one version only if the portfolio strategy changes.
-- Review all dates and metrics against the latest resume.
-- Add only real credential issuers, dates, URLs, and certificate images.
-- Add verified project repository/demo links and real screenshots.
-- Test the contact form endpoint, if configured.
-- Run `npm run build`.
-- Test keyboard navigation, mobile layout, both exploration modes, and reduced motion.
-- Run Lighthouse against the deployed production URL.
-
-## Project structure
-
-```text
-src/
-  app/
-    globals.css
-    icon.tsx
-    layout.tsx
-    opengraph-image.tsx
-    page.tsx
-    robots.ts
-    sitemap.ts
-  components/
-    Drawer.tsx
-    Navigation.tsx
-    PortfolioClient.tsx
-  data/
-    certifications.ts
-    education.ts
-    experience.ts
-    journey.ts
-    leadership.ts
-    profile.ts
-    projects.ts
-    skills.ts
-    types.ts
-  lib/
-    site.ts
-public/
-  certificates/
-  images/
-  resume/
-```
+The existing GitHub/Vercel architecture is unchanged. A push to the connected production branch triggers the normal Vercel deployment; no custom `vercel.json` is required.

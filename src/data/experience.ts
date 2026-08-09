@@ -5,8 +5,8 @@ export const experiences: Experience[] = [
     id: "accenture",
     organization: "Accenture",
     shortName: "Accenture",
-    role: "QA, Application Development & Data Analyst",
-    dates: "Career progression through July 2024",
+    role: "Data Analyst · Application Development Associate",
+    dates: "2021–2024",
     location: "Pune, India",
     industry: "Consulting",
     context: "A multi-floor career chapter spanning software quality, enterprise application support, and business data analysis.",
@@ -26,7 +26,7 @@ export const experiences: Experience[] = [
     learning: "Accuracy is not a final quality check; it is a way of thinking that belongs throughout the workflow.",
     roles: [
       {
-        title: "QA and Automation",
+        title: "Quality assurance and automation foundation",
         context: "Built a foundation in reliable delivery, repeatability, and root-cause thinking.",
         responsibilities: [
           "Created and maintained more than 100 Selenium automation scripts.",
@@ -90,7 +90,7 @@ export const experiences: Experience[] = [
     id: "equinix",
     organization: "Equinix",
     shortName: "Equinix",
-    role: "FP&A Data Analyst Intern",
+    role: "FP&A Intern — Americas Revenue FP&A",
     dates: "June 2025 – February 2026",
     department: "Americas Revenue FP&A",
     industry: "FP&A",
@@ -154,7 +154,7 @@ export const experiences: Experience[] = [
     id: "community-dreams",
     organization: "Community Dreams Foundation",
     shortName: "Community Dreams",
-    role: "Project Business Analyst — Volunteer",
+    role: "Volunteer Business Analyst",
     dates: "February 2026 – Present",
     industry: "Nonprofit",
     context: "Combines community contribution with business analysis, reporting, process improvement, and project coordination.",

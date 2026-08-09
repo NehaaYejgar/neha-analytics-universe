@@ -1,9 +1,16 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import PortfolioClient from "@/components/PortfolioClient";
-
-const hasHeroImage = existsSync(join(process.cwd(), "public", "images", "profile", "neha-hero.webp"));
+import { AtlasHero } from "@/components/AtlasHero";
+import { AtlasNavigation } from "@/components/AtlasNavigation";
+import { AtlasPortfolio } from "@/components/AtlasPortfolio";
 
 export default function HomePage() {
-  return <PortfolioClient hasHeroImage={hasHeroImage} />;
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <AtlasNavigation />
+      <main id="main-content">
+        <AtlasHero />
+        <AtlasPortfolio />
+      </main>
+    </>
+  );
 }
